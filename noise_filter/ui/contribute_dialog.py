@@ -39,19 +39,19 @@ class ContributeDialog(W.QDialog):
         lay.addLayout(row)
 
         self.consent = W.QCheckBox(t("contrib.consent"))
-        self.consent.setStyleSheet("QCheckBox { font-size: 11px; }")
+        self.consent.setStyleSheet("QCheckBox { font-size: 9pt; }")
         already = contribute.load_state().get("consent") == contribute.CONSENT
         self.consent.setChecked(already)
         self.consent.setVisible(not already)
         lay.addWidget(self.consent)
         # a file could come from anywhere: the user confirms every time that they recorded it
         self.own = W.QCheckBox(t("contrib.own_recording"))
-        self.own.setStyleSheet("QCheckBox { font-size: 11px; }")
+        self.own.setStyleSheet("QCheckBox { font-size: 9pt; }")
         self.own.setChecked(not file)
         self.own.setVisible(bool(file))
         lay.addWidget(self.own)
         self.privacy = W.QLabel(t("contrib.privacy_link"))
-        self.privacy.setStyleSheet("QLabel { font-size: 11px; }")
+        self.privacy.setStyleSheet("QLabel { font-size: 9pt; }")
         self.privacy.linkActivated.connect(self._privacy)
         lay.addWidget(self.privacy)
 

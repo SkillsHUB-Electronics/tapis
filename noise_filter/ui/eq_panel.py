@@ -138,6 +138,7 @@ class EqPanel(W.QWidget):
         body.setSpacing(6)
         lay.addWidget(self.card, 1)
         self.plot = EqPlot(freqs)
+        self.plot.setFocusPolicy(QtCore.Qt.NoFocus)   # mouse editing; the band table is the keyboard way
         body.addWidget(self.plot, 3)
         self.plot.setMinimumHeight(130)
         self.hint = InfoBanner()
@@ -381,6 +382,13 @@ class EqPanel(W.QWidget):
         IconButton.set(rm, "trash", "muted", size=18)
         # deferred: the button is deleted when the table is rebuilt
         rm.clicked.connect(lambda _=False, i=i: QtCore.QTimer.singleShot(0, lambda: self.remove_band(i)))
+        # screen-reader names (WCAG 4.1.2): "Band 1, Frequency" instead of a bare "spin box"
+        band = t("a11y.band").format(n=i + 1)
+        on.setAccessibleName(t("a11y.band_on").format(n=i + 1))
+        for w, col in ((typ, "type"), (freq, "freq"), (gain, "gain"), (q, "q"), (slope, "slope")):
+            w.setAccessibleName(f"{band}, {t(f'eq.col.{col}')}")
+        lk.setAccessibleName(t("a11y.band_lock").format(n=i + 1))
+        rm.setAccessibleName(f"{t('eq.remove')} {i + 1}")
         for col, w in enumerate((on, typ, freq, gain, q, slope, lk, rm)):
             self.table.setCellWidget(i, col, w)
         self._sync_row(i)

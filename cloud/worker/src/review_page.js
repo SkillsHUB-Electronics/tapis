@@ -10,13 +10,13 @@ export const REVIEW_PAGE = String.raw`<!doctype html>
 <link rel="icon" href="/review/logo.png">
 <style>
 :root {
-  --bg:#f5f7fa; --panel:#ffffff; --ink:#0f172a; --ink2:#475569; --mute:#94a3b8; --line:#e5e9f0; --hover:#f1f5f9;
-  --acc:#0ea5e9; --acc-ink:#ffffff; --accsoft:#e0f2fe; --ok:#16a34a; --oksoft:#dcfce7; --bad:#dc2626; --badsoft:#fee2e2;
+  --bg:#f5f7fa; --panel:#ffffff; --ink:#0f172a; --ink2:#475569; --mute:#5b6b80; --line:#e5e9f0; --hover:#f1f5f9;
+  --acc:#0369a1; --acc-ink:#ffffff; --accsoft:#e0f2fe; --ok:#15803d; --ok-ink:#ffffff; --oksoft:#dcfce7; --bad:#b91c1c; --badsoft:#fee2e2;
   --shadow:0 1px 2px rgba(15,23,42,.04), 0 4px 16px rgba(15,23,42,.05); --r:12px;
 }
 @media (prefers-color-scheme: dark) { :root {
-  --bg:#0b1120; --panel:#111a2e; --ink:#e2e8f0; --ink2:#94a3b8; --mute:#64748b; --line:#1e293b; --hover:#16213a;
-  --acc:#38bdf8; --acc-ink:#04121f; --accsoft:#0c2a40; --ok:#22c55e; --oksoft:#0f2e1c; --bad:#f87171; --badsoft:#3a1515;
+  --bg:#0b1120; --panel:#111a2e; --ink:#e2e8f0; --ink2:#94a3b8; --mute:#8391a7; --line:#1e293b; --hover:#16213a;
+  --acc:#38bdf8; --acc-ink:#04121f; --accsoft:#0c2a40; --ok:#22c55e; --ok-ink:#04121f; --oksoft:#0f2e1c; --bad:#f87171; --badsoft:#3a1515;
   --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25); } }
 * { box-sizing:border-box }
 html, body { height:100% }
@@ -28,7 +28,7 @@ svg { width:18px; height:18px; flex:none; stroke:currentColor; fill:none; stroke
        border:1px solid var(--line); background:var(--panel); cursor:pointer; font-weight:500; transition:background .15s, opacity .15s }
 .btn:hover:not(:disabled) { background:var(--hover) }
 .btn:disabled { opacity:.4; cursor:default }
-.btn.ok { background:var(--ok); border-color:var(--ok); color:#fff } .btn.ok:hover:not(:disabled) { background:var(--ok); opacity:.9 }
+.btn.ok { background:var(--ok); border-color:var(--ok); color:var(--ok-ink) } .btn.ok:hover:not(:disabled) { background:var(--ok); opacity:.9 }
 .btn.bad { background:transparent; border-color:var(--bad); color:var(--bad) } .btn.bad:hover:not(:disabled) { background:var(--badsoft) }
 .btn.ghost { border-color:transparent; background:transparent; color:var(--ink2) }
 .btn.sm { height:32px; padding:0 12px; font-size:13px }
@@ -43,7 +43,7 @@ kbd { font:600 10px ui-monospace,monospace; padding:1px 5px; border-radius:4px; 
 .login-card h1 { font-size:18px; text-align:center; margin:0 }
 .login-card p { text-align:center; color:var(--ink2); margin:4px 0 24px; font-size:13px }
 .field { position:relative }
-.field input { width:100%; height:42px; padding:0 42px 0 14px; border:1px solid var(--line); border-radius:10px; background:var(--bg); color:var(--ink); font:inherit; outline:none }
+.field input { width:100%; height:42px; padding:0 42px 0 14px; border:1px solid var(--mute); border-radius:10px; background:var(--bg); color:var(--ink); font:inherit; outline:none }
 .field input:focus { border-color:var(--acc); box-shadow:0 0 0 3px var(--accsoft) }
 .field button { position:absolute; right:4px; top:4px; height:34px; width:34px; border:0; background:none; color:var(--mute); cursor:pointer; display:grid; place-items:center }
 .check { display:flex; align-items:center; gap:8px; margin:14px 0 20px; color:var(--ink2); font-size:13px; cursor:pointer }
@@ -74,6 +74,9 @@ kbd { font:600 10px ui-monospace,monospace; padding:1px 5px; border-radius:4px; 
 .row:last-child { border-bottom:0 }
 .row:hover { background:var(--hover) }
 .row.cur { background:var(--accsoft) }
+.row:focus-visible { outline:2px solid var(--acc); outline-offset:-2px }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap }
+.keys { display:flex; align-items:center; gap:6px; font-size:13px; color:var(--ink2); cursor:pointer }
 .row input, .bar input { accent-color:var(--acc); width:15px; height:15px; margin:0 auto; display:block }
 .bar input { margin:0 6px 0 4px; flex:none }
 .row .t { font-weight:550; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
@@ -102,7 +105,7 @@ dt { color:var(--mute) } dd { margin:0; overflow:hidden; text-overflow:ellipsis;
 .toast { position:fixed; left:50%; bottom:24px; transform:translate(-50%, 20px); opacity:0; pointer-events:none; transition:all .2s;
          background:var(--ink); color:var(--bg); border-radius:10px; padding:10px 10px 10px 16px; display:flex; align-items:center; gap:12px; box-shadow:var(--shadow); z-index:10; white-space:nowrap }
 .toast.show { opacity:1; transform:translate(-50%, 0); pointer-events:auto }
-.toast button { border:0; background:transparent; color:var(--acc); font-weight:600; cursor:pointer; padding:4px 8px }
+.toast button { border:0; background:transparent; color:var(--accsoft); font-weight:600; cursor:pointer; padding:4px 8px }
 @media (max-width:960px) {
   .grid { grid-template-columns:1fr } .player { position:static; order:-1 } .list { max-height:none }
   .stats { grid-template-columns:repeat(2,minmax(0,1fr)) }
@@ -135,6 +138,7 @@ dt { color:var(--mute) } dd { margin:0; overflow:hidden; text-overflow:ellipsis;
     <h1>Tapis</h1>
     <p>Review sampel noise</p>
     <div class="field">
+      <label class="sr" for="pw">Password</label>
       <input id="pw" type="password" autocomplete="current-password" placeholder="Password" required>
       <button type="button" id="peek" aria-label="Tampilkan password"><svg><use href="#i-eye"/></svg></button>
     </div>
@@ -149,6 +153,7 @@ dt { color:var(--mute) } dd { margin:0; overflow:hidden; text-overflow:ellipsis;
     <img src="/review/logo.png" alt="">
     <div class="brand"><b>Tapis</b><span>Review sampel</span></div>
     <div class="grow"></div>
+    <label class="keys" title="Pintasan satu huruf: Spasi, A, R, U, Z, J/K"><input type="checkbox" id="keys"> Pintasan keyboard</label>
     <button class="btn ghost icon-btn" id="logout" title="Keluar" aria-label="Keluar"><svg><use href="#i-out"/></svg></button>
   </header>
   <div class="wrap">
@@ -161,7 +166,7 @@ dt { color:var(--mute) } dd { margin:0; overflow:hidden; text-overflow:ellipsis;
           <button class="btn sm ok" id="bacc" hidden><svg><use href="#i-check"/></svg>Terima</button>
           <button class="btn sm bad" id="brej" hidden><svg><use href="#i-x"/></svg>Tolak</button>
         </div>
-        <div class="list" id="list"></div>
+        <div class="list" id="list" role="listbox" aria-label="Sampel"></div>
       </section>
       <section class="card player">
         <div id="pempty" class="empty"><svg><use href="#i-inbox"/></svg><div>Tidak ada sampel</div></div>
@@ -186,7 +191,7 @@ dt { color:var(--mute) } dd { margin:0; overflow:hidden; text-overflow:ellipsis;
     </div>
   </div>
 </div>
-<div class="toast" id="toast"><span id="toastmsg"></span><button id="undo">Batalkan</button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastmsg"></span><button id="undo">Batalkan</button></div>
 
 <script>
 "use strict";
@@ -228,7 +233,7 @@ function start() {
 }
 function tabs() {
   $("tabs").innerHTML = STATES.map(function (s) {
-    return '<button class="stat' + (s[0] === state ? " on" : "") + '" data-s="' + s[0] + '"><span>' + s[1] + "</span><b>" + (counts[s[0]] || 0) + "</b></button>";
+    return '<button class="stat' + (s[0] === state ? " on" : "") + '" aria-pressed="' + (s[0] === state) + '" data-s="' + s[0] + '"><span>' + s[1] + "</span><b>" + (counts[s[0]] || 0) + "</b></button>";
   }).join("");
   Array.prototype.forEach.call($("tabs").children, function (b) { b.onclick = function () { state = b.dataset.s; tabs(); load(true); }; });
 }
@@ -260,7 +265,8 @@ function render() {
   } else {
     $("list").innerHTML = items.map(function (it, i) {
       var m = it.meta || {};
-      return '<div class="row' + (i === cur ? " cur" : "") + '" data-i="' + i + '">' +
+      return '<div class="row' + (i === cur ? " cur" : "") + '" data-i="' + i + '" role="option" tabindex="' + (i === cur ? 0 : -1) +
+        '" aria-selected="' + (i === cur) + '">' +
         '<input type="checkbox" data-k="' + i + '"' + (picked[it.key] ? " checked" : "") + ' aria-label="Pilih">' +
         '<div><div class="t">' + esc(CAT[m.category] || m.category || "Tanpa jenis") + '</div>' +
         '<div class="s"><svg><use href="#i-' + (m.source === "file" ? "file" : "mic") + '"/></svg>' + esc(secs(m)) + " · " + esc(day(it.key)) + "</div></div>" +
@@ -269,6 +275,7 @@ function render() {
   }
   Array.prototype.forEach.call(document.querySelectorAll(".row"), function (r) {
     r.onclick = function (e) { if (e.target.type !== "checkbox") select(+r.dataset.i); };
+    r.onkeydown = function (e) { if (e.target === r && (e.key === "Enter")) { e.preventDefault(); select(+r.dataset.i); } };
   });
   Array.prototype.forEach.call(document.querySelectorAll("input[data-k]"), function (cb) {
     cb.onchange = function () { var k = items[+cb.dataset.k].key; if (cb.checked) picked[k] = 1; else delete picked[k]; pickInfo(); };
@@ -291,8 +298,11 @@ function fmt(t) { t = Math.max(0, t || 0); return Math.floor(t / 60) + ":" + ("0
 function select(i) {
   if (i < 0 || i >= items.length) return;
   cur = i; var it = items[i], m = it.meta || {};
-  Array.prototype.forEach.call(document.querySelectorAll(".row"), function (r) { r.classList.toggle("cur", +r.dataset.i === i); });
+  Array.prototype.forEach.call(document.querySelectorAll(".row"), function (r) {
+    var on = +r.dataset.i === i; r.classList.toggle("cur", on); r.setAttribute("aria-selected", on); r.tabIndex = on ? 0 : -1;
+  });
   var row = document.querySelector('.row[data-i="' + i + '"]'); if (row) row.scrollIntoView({block: "nearest"});
+  var ae = document.activeElement; if (row && ae && ae.classList && ae.classList.contains("row")) row.focus({preventScroll: true});
   $("pempty").hidden = true; $("pbody").hidden = false;
   $("acc").hidden = state === "accepted"; $("rej").hidden = state === "rejected"; $("back").hidden = state === "review" || state === "incoming";
   $("ptitle").textContent = CAT[m.category] || m.category || "Tanpa jenis";
@@ -377,7 +387,14 @@ $("viz").onclick = function (e) {
 function toast(text, undo) {
   $("toastmsg").textContent = text; lastUndo = undo || null; $("undo").hidden = !undo;
   $("toast").classList.add("show"); clearTimeout(toastTimer);
-  toastTimer = setTimeout(function () { $("toast").classList.remove("show"); lastUndo = null; }, 5000);
+  hideToastLater();
+}
+function hideToastLater() {   // WCAG 2.2.1: the undo stays while the pointer or focus is on it
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () {
+    if ($("toast").matches(":hover") || $("toast").contains(document.activeElement)) return hideToastLater();
+    $("toast").classList.remove("show"); lastUndo = null;
+  }, 5000);
 }
 $("undo").onclick = function () {
   var u = lastUndo; if (!u) return; lastUndo = null; $("toast").classList.remove("show");
@@ -408,8 +425,16 @@ function decideCur(d) { if (items[cur]) decide([items[cur].key], d); }
 $("acc").onclick = function () { decideCur("accept"); };
 $("rej").onclick = function () { decideCur("reject"); };
 $("back").onclick = function () { decideCur("review"); };
+// single-letter shortcuts can be switched off (WCAG 2.1.4); the choice is kept in this browser
+var keysOn = true;
+try { keysOn = localStorage.getItem("nfkeys") !== "0"; } catch (e) {}
+$("keys").checked = keysOn;
+$("keys").onchange = function () {
+  keysOn = $("keys").checked;
+  try { if (keysOn) localStorage.removeItem("nfkeys"); else localStorage.setItem("nfkeys", "0"); } catch (e) {}
+};
 document.addEventListener("keydown", function (e) {
-  if ($("app").hidden || e.target.tagName === "INPUT" || e.ctrlKey || e.metaKey || e.altKey) return;
+  if ($("app").hidden || !keysOn || e.target.tagName === "INPUT" || e.ctrlKey || e.metaKey || e.altKey) return;
   var k = e.key.toLowerCase();
   if (k === " ") { e.preventDefault(); $("play").click(); }
   else if (k === "a" && state !== "accepted") decideCur("accept");

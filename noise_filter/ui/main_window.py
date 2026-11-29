@@ -31,9 +31,15 @@ class _StatusLabel(W.QLabel):
     def setText(self, text):
         self._full = text or ""
         self.setToolTip(self._full if len(self._full) > 60 else "")
+        self.setAccessibleName(self._full)
         self._elide()
         if self._full:
             self._clear.start()
+            try:   # screen readers announce the message (WCAG 4.1.3 status messages)
+                from PySide6.QtGui import QAccessible, QAccessibleEvent
+                QAccessible.updateAccessibility(QAccessibleEvent(self, QAccessible.Event.Alert))
+            except Exception:
+                pass
 
     def text(self):
         return self._full
@@ -195,7 +201,7 @@ class MainWindow(W.QMainWindow):
             card.setBodyLayout(W.QVBoxLayout(), margins=(6, 0, 10, 6)).addWidget(p)
             plots.addWidget(card)
             self.spec_cards.append(card)
-        self.tabs.addTab(spec_tab, "")
+        self.tabs.addTab(scroll_page(spec_tab), "")   # scrolls on small or scaled screens (WCAG 1.4.10)
         cfg0 = self.pipe.cfg
         self.eq_panel = EqPanel(freqs, cfg0.eq_enabled, cfg0.eq_bands, self.data.get("eq_presets", {}), self.lang,
                                 selection=self.data.get("eq_preset_sel", []), locked=self.data.get("eq_locked", False))
@@ -205,7 +211,7 @@ class MainWindow(W.QMainWindow):
         self.eq_panel.presets_changed.connect(self._eq_presets_changed)
         self.eq_panel.selection_changed.connect(self._eq_selection_changed)
         self.eq_panel.lock_changed.connect(self._eq_lock_changed)
-        self.tabs.addTab(self.eq_panel, "")
+        self.tabs.addTab(scroll_page(self.eq_panel), "")
         self.dyn_panel = DynamicsPanel(self.pipe.cfg, self.lang)
         self.dyn_panel.changed.connect(lambda kw: self._set(**kw))
         self.tabs.addTab(scroll_page(self.dyn_panel), "")
@@ -388,6 +394,14 @@ class MainWindow(W.QMainWindow):
         self.gate_th.valueChanged.connect(lambda v: self._set(gate_threshold_db=float(v)))
         self.gain.valueChanged.connect(lambda v: self._set(output_gain_db=float(v)))
         self.learn_btn.clicked.connect(self.learn_noise)
+        # keyboard order follows the screen: devices, Start, then the tabs and their page (WCAG 2.4.3)
+        chain = (self.in_cb, self.refresh_btn, self.out_cb, self.excl, self.start_btn, self.tabs.tabBar())
+        for a, b in zip(chain, chain[1:]):
+            self.setTabOrder(a, b)
+        self.in_lbl.setBuddy(self.in_cb); self.out_lbl.setBuddy(self.out_cb)
+        self.lang_lbl.setBuddy(self.lang_cb); self.lbls["mode"].setBuddy(self.mode_cb)
+        for k, sl_ in (("strength", self.strength), ("mix", self.mix), ("hp", self.hp), ("gain", self.gain)):
+            self.lbls[k].setBuddy(sl_)
         self._update_value_labels()
         self._restyle()
 
@@ -525,6 +539,13 @@ class MainWindow(W.QMainWindow):
         self.mode_cb.blockSignals(False)
         for k in self.lbls: self.lbls[k].setText(t(f"label.{k}"))
         self.gate_on.setText(t("label.gate"))
+        # screen-reader names for controls whose label is a separate widget (WCAG 4.1.2)
+        for w, k in ((self.in_cb, "device.input"), (self.out_cb, "device.output"), (self.lang_cb, "settings.lang"),
+                     (self.mode_cb, "label.mode"), (self.strength, "label.strength"), (self.mix, "label.mix"),
+                     (self.hp, "label.hp"), (self.gate_th, "label.gate"), (self.gain, "label.gain"),
+                     (self.meter, "a11y.level")):
+            w.setAccessibleName(t(k))
+        self.in_plot.setAccessibleName(t("analyzer.input")); self.out_plot.setAccessibleName(t("analyzer.output"))
         self.vocal_cb.setText(t("vocal.mode")); self.vocal_cb.setToolTip(t("vocal.tip"))
         for w in (self.lbls["mix"], self.mix): w.setToolTip(t("mix.tip"))
         for w in (self.lbls["strength"], self.strength): w.setToolTip(t("strength.tip"))

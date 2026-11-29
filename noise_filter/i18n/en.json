@@ -228,5 +228,9 @@
   "contrib.err.blocked": "This network blocked the connection to the sample server (a school or office web filter?). Try another network, for example a phone hotspot.",
   "contrib.err.rate_limited": "Too many samples in a short time. Wait a minute and try again.",
   "contrib.err.rejected": "The server did not accept the sample",
-  "contrib.err.server": "The sample server has a problem right now. Try again later."
+  "contrib.err.server": "The sample server has a problem right now. Try again later.",
+  "a11y.band": "Band {n}",
+  "a11y.band_on": "Band {n} on",
+  "a11y.band_lock": "Lock band {n}",
+  "a11y.level": "Output level"
 }
