@@ -132,7 +132,7 @@ class MainWindow(W.QMainWindow):
         from PySide6 import QtGui
         self.logo.setPixmap(app_icon(QtGui).pixmap(40, 40))
         titles = W.QVBoxLayout(); titles.setSpacing(0)
-        self.app_title = W.QLabel(); self.app_title.setObjectName("appTitle")
+        self.app_title = W.QLabel(); self.app_title.setObjectName("appTitle")   # wordmark image, see _restyle
         self.app_sub = W.QLabel(); self.app_sub.setObjectName("appSubtitle")
         titles.addWidget(self.app_title); titles.addWidget(self.app_sub)
         head.addWidget(self.logo); head.addLayout(titles); head.addStretch(1)
@@ -398,6 +398,9 @@ class MainWindow(W.QMainWindow):
 
     def _restyle(self):
         t = theme.tok()
+        from .app import brand_wordmark
+        from PySide6 import QtGui
+        self.app_title.setPixmap(brand_wordmark(QtGui, theme.name() == "dark", 26, self.devicePixelRatioF()))
         self._style_tabs()
         self.in_ico.setPixmap(icons.pixmap("mic", t["muted"], 18))
         self.out_ico.setPixmap(icons.pixmap("speaker", t["muted"], 18))
@@ -479,7 +482,7 @@ class MainWindow(W.QMainWindow):
     def retranslate(self):
         t = lambda k: tr(k, self.lang)
         self.setWindowTitle(t("app.title"))
-        self.app_title.setText(t("app.title")); self.app_sub.setText(t("app.subtitle"))
+        self.app_title.setAccessibleName(t("app.title")); self.app_sub.setText(t("app.subtitle"))
         self.dev_box.setTitle(t("device.title")); self.dev_title.setText(t("device.title"))
         self.theme_lbl.setText(t("settings.theme"))
         for key, b in self.theme_btns.items():

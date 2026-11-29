@@ -2,7 +2,7 @@ import sys
 
 
 def app_icon(QtGui):
-    """Logo at every size: full logo when large, the waveform mark when small."""
+    """The Tapis app icon (tile with the T and a sound wave) at every size."""
     from importlib import resources
     from PySide6.QtCore import Qt
     assets = resources.files("noise_filter.assets")
@@ -13,6 +13,18 @@ def app_icon(QtGui):
         for s in sizes:
             icon.addPixmap(pix.scaled(s, s, Qt.KeepAspectRatio, Qt.SmoothTransformation))
     return icon
+
+
+def brand_wordmark(QtGui, dark: bool, height: int = 26, dpr: float = 1.0):
+    """The "tapis" wordmark as a pixmap `height` px tall: navy letters, white on a dark theme."""
+    from importlib import resources
+    from PySide6.QtCore import Qt
+    name = "wordmark_white.png" if dark else "wordmark.png"
+    pix = QtGui.QPixmap()
+    pix.loadFromData(resources.files("noise_filter.assets").joinpath(name).read_bytes())
+    out = pix.scaledToHeight(round(height * dpr), Qt.SmoothTransformation)
+    out.setDevicePixelRatio(dpr)
+    return out
 
 
 def _ask_running_instance(name: str, show: bool = True) -> bool:

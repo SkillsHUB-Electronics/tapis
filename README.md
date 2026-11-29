@@ -1,8 +1,9 @@
-<p align="center">
-  <img src="noise_filter/assets/icon.png" width="128" height="128" alt="Tapis icon: a blue sound wave on a dark rounded tile">
-</p>
-
-<h1 align="center">Tapis</h1>
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/tapis-logo-white-360.png">
+    <img src="docs/brand/tapis-logo-360.png" width="200" alt="Tapis">
+  </picture>
+</h1>
 
 <p align="center">
   <b>Real-time microphone noise removal for Windows, with a live spectrum, an equalizer and an AI denoiser.</b>

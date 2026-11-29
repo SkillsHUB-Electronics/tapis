@@ -7,6 +7,22 @@ All notable changes to Tapis (called Noise Filter before 0.11.0) are listed here
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-11-29
+
+### Changed
+- **New logo.** The app icon is now a navy rounded tile with a "T" and a sound wave, used for the
+  window, taskbar, tray (with the green "running" dot), `Tapis.exe`, the installer and the sample
+  review page. The header of the window shows the new "tapis" wordmark (white on the dark theme).
+- The installer shows the logo on its welcome page and in the header of every page.
+- README header uses the stacked logo, with a white-lettered version for GitHub's dark mode.
+
+### Added
+- `docs/brand/`: the logo files with transparent backgrounds, kept apart: icon alone, wordmark
+  alone, and icon above wordmark, each in navy (light backgrounds) and white (dark backgrounds),
+  plus a 1280 x 640 social preview. See [docs/brand/README.md](docs/brand/README.md).
+- `tools/brand_assets.py` regenerates every logo file (app icons, `.ico`, installer images, Worker
+  logo) from the master artwork in `docs/brand/source/`.
+
 ## [0.11.2] - 2026-11-23
 
 ### Fixed
@@ -153,7 +169,8 @@ All notable changes to Tapis (called Noise Filter before 0.11.0) are listed here
 - Offline Windows installer with VB-CABLE bundled.
 - App icon.
 
-[Unreleased]: https://github.com/SkillsHUB-Electronics/tapis/compare/v0.11.2...HEAD
+[Unreleased]: https://github.com/SkillsHUB-Electronics/tapis/compare/v0.12.0...HEAD
+[0.12.0]: https://github.com/SkillsHUB-Electronics/tapis/compare/v0.11.2...v0.12.0
 [0.11.2]: https://github.com/SkillsHUB-Electronics/tapis/releases/tag/v0.11.2
 [0.11.1]: https://github.com/SkillsHUB-Electronics/tapis/releases/tag/v0.11.1
 [0.11.0]: https://github.com/SkillsHUB-Electronics/tapis/releases/tag/v0.11.0
