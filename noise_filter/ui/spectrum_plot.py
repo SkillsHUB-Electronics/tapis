@@ -1,5 +1,6 @@
 import numpy as np
 import pyqtgraph as pg
+from PySide6 import QtCore
 
 from . import theme
 
@@ -34,6 +35,7 @@ class SpectrumPlot(pg.PlotWidget):
         self.setMouseEnabled(False, False)
         self.hideButtons()
         self.setMenuEnabled(False)
+        self.setFocusPolicy(QtCore.Qt.NoFocus)   # display only: no empty Tab stop
         self.labels = ("Level (dBFS)", "Frequency (Hz)")
         self.ref = self.plot(self.x, np.full_like(self.x, -120))
         self.curve = self.plot(self.x, np.full_like(self.x, -120), fillLevel=self.Y_MIN)

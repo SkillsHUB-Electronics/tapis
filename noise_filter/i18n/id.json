@@ -228,5 +228,9 @@
   "contrib.err.blocked": "Jaringan ini memblokir koneksi ke server sampel (filter web sekolah/kantor?). Coba jaringan lain, misalnya hotspot HP.",
   "contrib.err.rate_limited": "Terlalu banyak sampel dalam waktu singkat. Tunggu satu menit lalu coba lagi.",
   "contrib.err.rejected": "Server tidak menerima sampel",
-  "contrib.err.server": "Server sampel sedang bermasalah. Coba lagi nanti."
+  "contrib.err.server": "Server sampel sedang bermasalah. Coba lagi nanti.",
+  "a11y.band": "Band {n}",
+  "a11y.band_on": "Band {n} aktif",
+  "a11y.band_lock": "Kunci band {n}",
+  "a11y.level": "Level keluaran"
 }

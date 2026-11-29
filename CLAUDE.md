@@ -30,3 +30,10 @@ Key facts that are easy to miss:
   (`icon.png`, `icon_small.png`, `icon.ico`, `wordmark.png`, `wordmark_white.png`), installer
   `packaging/windows/wizard-*.bmp`, Worker `cloud/worker/src/review_logo.js`. The window header
   shows the wordmark image (`ui/app.py: brand_wordmark`), not text.
+- v0.12.1 (2026-11-29): accessibility (WCAG 2.1 AA). Theme tokens `fill_top`/`fill`/`fill_hover`
+  are the backgrounds under white text (>= 4.5:1), `focus` is the keyboard focus ring, `link` the
+  link colour, `groove_strong` the slider groove; keep them passing `tests/test_ui.py::
+  test_theme_contrast_wcag_aa`. Every new control needs an accessible name (label `setBuddy` +
+  `setAccessibleName`, see `retranslate`); `test_accessible_names_and_focus` checks it. Custom-painted
+  widgets draw their own focus ring (`ToggleSwitch`, `BandCheck`). All tab pages go through
+  `widgets.scroll_page`. Review page: single-letter shortcuts can be switched off (WCAG 2.1.4).

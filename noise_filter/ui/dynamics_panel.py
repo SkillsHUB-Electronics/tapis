@@ -83,6 +83,7 @@ class DynamicsPanel(W.QWidget):
         self.dot = pg.ScatterPlotItem(size=11)
         self.plot.addItem(self.dot)
         self.plot.setMinimumSize(220, 180)
+        self.plot.setFocusPolicy(QtCore.Qt.NoFocus)
         right.addWidget(self.plot, 1)
         meters = W.QGridLayout()
         meters.setHorizontalSpacing(12)
@@ -137,7 +138,11 @@ class DynamicsPanel(W.QWidget):
         self.comp_on.setToolTip(t("dyn.comp_tip")); self.lim_on.setToolTip(t("dyn.limiter_tip"))
         for key in self.lbls:
             self.lbls[key].setText(t(f"dyn.{key}"))
+            self.lbls[key].setBuddy(self.sliders[key])
+            self.sliders[key].setAccessibleName(t(f"dyn.{key}"))   # WCAG 4.1.2
+            self.vals[key].setAccessibleName(t(f"dyn.{key}"))
         self.comp_gr_lbl.setText(t("dyn.comp_gr")); self.lim_gr_lbl.setText(t("dyn.limiter_gr"))
+        self.comp_gr.setAccessibleName(t("dyn.comp_gr")); self.lim_gr.setAccessibleName(t("dyn.limiter_gr"))
         w = max(l.sizeHint().width() for l in self.lbls.values()) + 8   # sliders of both boxes line up
         for g in self._grids:
             g.setColumnMinimumWidth(0, w)

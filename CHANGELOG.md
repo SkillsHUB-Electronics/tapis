@@ -7,6 +7,35 @@ All notable changes to Tapis (called Noise Filter before 0.11.0) are listed here
 
 ## [Unreleased]
 
+## [0.12.1] - 2026-11-29
+
+Accessibility fixes from a WCAG 2.1 AA review of the app and the sample review page.
+
+### Fixed
+- **Keyboard focus is visible.** Buttons, check boxes, switches, sliders, tabs, the Start button,
+  the Light/Dark/System buttons and the EQ band controls now show a clear ring when reached with Tab.
+  Before, only text boxes changed.
+- **Screen readers name every control.** The microphone and output device lists, every slider
+  (Strength, Mix, High-pass, Gate, Output gain, compressor and limiter), the compressor number boxes
+  and each EQ band row ("Band 1, Frequency", "Lock band 1", "Remove band 1") are announced by name.
+  The level meter reports its value, and status-bar messages are read out when they appear.
+- **Contrast.** White text on blue (Start, the selected tab and theme button) now meets 4.5:1 in
+  both themes (it was as low as 2.6:1 in the dark theme). Check-box and text-box outlines, sliders,
+  the level meter, the output spectrum and the lock icon meet 3:1, so empty check boxes are visible
+  in the dark theme.
+- **Small or scaled screens.** The Filter and Equalizer tabs scroll, so the window can be made much
+  smaller (minimum height about 340 px instead of 712 px) and nothing is cut off at 125 % or 150 %
+  Windows scaling on a 1366 x 768 laptop.
+- Tab order follows the screen (devices, Start, then the tabs); the spectrum graphs no longer take
+  empty Tab stops. The consent and privacy text of the "Send a noise file" dialog is larger (9 pt).
+- Sample review page: darker muted text and buttons (4.5:1), a label for the password box, list rows
+  that can be focused and are announced as selected, announced notifications whose Undo stays while
+  the pointer or focus is on it, and a "Pintasan keyboard" switch to turn the single-letter
+  shortcuts off.
+
+### Added
+- Tests that check the theme colours against WCAG contrast and that every control has a name.
+
 ## [0.12.0] - 2026-11-29
 
 ### Changed
@@ -169,7 +198,8 @@ All notable changes to Tapis (called Noise Filter before 0.11.0) are listed here
 - Offline Windows installer with VB-CABLE bundled.
 - App icon.
 
-[Unreleased]: https://github.com/SkillsHUB-Electronics/tapis/compare/v0.12.0...HEAD
+[Unreleased]: https://github.com/SkillsHUB-Electronics/tapis/compare/v0.12.1...HEAD
+[0.12.1]: https://github.com/SkillsHUB-Electronics/tapis/compare/v0.12.0...v0.12.1
 [0.12.0]: https://github.com/SkillsHUB-Electronics/tapis/compare/v0.11.2...v0.12.0
 [0.11.2]: https://github.com/SkillsHUB-Electronics/tapis/releases/tag/v0.11.2
 [0.11.1]: https://github.com/SkillsHUB-Electronics/tapis/releases/tag/v0.11.1

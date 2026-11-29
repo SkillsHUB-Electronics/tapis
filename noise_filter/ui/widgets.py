@@ -71,6 +71,7 @@ def scroll_page(widget: W.QWidget) -> W.QScrollArea:
     sa.setFrameShape(W.QFrame.NoFrame)
     sa.setHorizontalScrollBarPolicy(QtCore.Qt.ScrollBarAlwaysOff)
     sa.setWidget(widget)
+    sa.setFocusPolicy(QtCore.Qt.NoFocus)   # no empty Tab stop; focused children scroll into view
     sa.viewport().setAutoFillBackground(False)
     widget.setAutoFillBackground(False)
     return sa
@@ -111,6 +112,7 @@ theme.notifier.changed.connect(IconButton.restyle_all)
 class ToggleSwitch(W.QCheckBox):
     """On/off switch (a QCheckBox underneath, so checked/toggled work as before)."""
     TRACK_W, TRACK_H = 38, 20
+    PAD = 3                              # room for the keyboard focus ring around the track
 
     def __init__(self, text: str = "", parent=None):
         super().__init__(text, parent)
@@ -119,8 +121,8 @@ class ToggleSwitch(W.QCheckBox):
 
     def sizeHint(self):
         fm = self.fontMetrics()
-        w = self.TRACK_W + 4 + (10 + fm.horizontalAdvance(self.text()) if self.text() else 0)
-        return QtCore.QSize(w, max(self.TRACK_H + 4, fm.height() + 6))
+        w = self.TRACK_W + 2 * self.PAD + 2 + (10 + fm.horizontalAdvance(self.text()) if self.text() else 0)
+        return QtCore.QSize(w, max(self.TRACK_H + 2 * self.PAD + 2, fm.height() + 6))
 
     def minimumSizeHint(self):
         return self.sizeHint()
@@ -134,7 +136,11 @@ class ToggleSwitch(W.QCheckBox):
         p.setRenderHint(QtGui.QPainter.Antialiasing)
         on, en = self.isChecked(), self.isEnabled()
         y = (self.height() - self.TRACK_H) / 2
-        track = QtCore.QRectF(1, y, self.TRACK_W, self.TRACK_H)
+        track = QtCore.QRectF(1 + self.PAD, y, self.TRACK_W, self.TRACK_H)
+        if self.hasFocus():              # WCAG 2.4.7: a ring with a gap, visible on and off
+            p.setPen(QtGui.QPen(QtGui.QColor(t["focus"]), 2)); p.setBrush(QtCore.Qt.NoBrush)
+            ring = track.adjusted(-2.5, -2.5, 2.5, 2.5)
+            p.drawRoundedRect(ring, ring.height() / 2, ring.height() / 2)
         if on:
             p.setPen(QtCore.Qt.NoPen)
             p.setBrush(QtGui.QColor(t["accent"] if en else t["disabled"]))
@@ -149,7 +155,8 @@ class ToggleSwitch(W.QCheckBox):
         p.drawEllipse(QtCore.QRectF(x, y + 3, d, d))
         if self.text():
             p.setPen(QtGui.QColor(t["text"] if en else t["disabled"]))
-            r = QtCore.QRectF(self.TRACK_W + 12, 0, self.width() - self.TRACK_W - 12, self.height())
+            x0 = self.TRACK_W + 2 * self.PAD + 10
+            r = QtCore.QRectF(x0, 0, self.width() - x0, self.height())
             p.drawText(r, QtCore.Qt.AlignVCenter | QtCore.Qt.AlignLeft, self.text())
         p.end()
 
@@ -168,6 +175,8 @@ class LevelMeter(W.QWidget):
     def setLevel(self, db: float):
         db = float(db)
         if abs(db - self._db) > 0.25:
+            if int(db // 3) != int(self._db // 3):      # screen readers get the value, in 3 dB steps
+                self.setAccessibleDescription(f"{max(-60, round(db)):.0f} dBFS")
             self._db = db
             self.update()
 
@@ -260,6 +269,9 @@ class BandCheck(W.QCheckBox):
         en, on = self.isEnabled(), self.isChecked()
         cy = self.height() / 2
         box = QtCore.QRectF(8, cy - 8, 16, 16)
+        if self.hasFocus():              # WCAG 2.4.7
+            p.setPen(QtGui.QPen(QtGui.QColor(t["focus"]), 2)); p.setBrush(QtCore.Qt.NoBrush)
+            p.drawRoundedRect(QtCore.QRectF(3, cy - 13, 54, 26), 7, 7)
         if on:
             p.setPen(QtCore.Qt.NoPen); p.setBrush(QtGui.QColor(t["accent"] if en else t["disabled"]))
         else:

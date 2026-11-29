@@ -524,3 +524,53 @@ def test_old_noisefilter_data_folder_moves_to_tapis(tmp_path, monkeypatch):
     assert contribute._state_path().read_text("utf-8") == '{"install_id": "abc"}'
     assert model_update.user_models_dir() == tmp_path / "Tapis" / "models"
     assert model_update.user_models_dir().is_dir()
+
+
+def _contrast(a: str, b: str) -> float:
+    def lum(h):
+        c = [int(h.lstrip("#")[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+        c = [x / 12.92 if x <= 0.03928 else ((x + 0.055) / 1.055) ** 2.4 for x in c]
+        return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+    hi, lo = sorted((lum(a), lum(b)), reverse=True)
+    return (hi + 0.05) / (lo + 0.05)
+
+
+def test_theme_contrast_wcag_aa():
+    """WCAG 2.1 AA: 4.5:1 for text, 3:1 for control outlines and graphics, in both themes."""
+    from noise_filter.ui.theme import TOKENS
+    for name, t in TOKENS.items():
+        for fg, bg in (("text", "card"), ("text", "bg"), ("muted", "card"), ("muted", "bg"), ("muted", "card_head"),
+                       ("link", "card"), ("link", "bg")):
+            assert _contrast(t[fg], t[bg]) >= 4.5, (name, fg, bg)
+        for bg in ("fill_top", "fill", "fill_hover"):            # white text on filled buttons and tabs
+            assert _contrast("#ffffff", t[bg]) >= 4.5, (name, bg)
+        for fg in ("input_border", "groove_strong", "focus", "accent", "green_lit", "amber", "warn", "spec_in",
+                   "spec_out", "axis"):
+            assert _contrast(t[fg], t["card"]) >= 3.0, (name, fg)
+
+
+def test_accessible_names_and_focus(tmp_path, monkeypatch):
+    """Every control a screen reader reaches has a name; display-only plots take no Tab stop."""
+    monkeypatch.setenv("APPDATA", str(tmp_path))
+    from PySide6 import QtCore, QtWidgets as W
+    from PySide6.QtGui import QAccessible
+    app = W.QApplication.instance() or W.QApplication([])
+    from noise_filter.ui.main_window import MainWindow
+    w = MainWindow(demo=True)
+    w.eq_panel.add_band()
+    for cb in (w.in_cb, w.out_cb):
+        cb.clear()                               # on Linux a combo box reports its current text instead
+    controls = (W.QAbstractButton, W.QAbstractSlider, W.QComboBox, W.QAbstractSpinBox)
+    unnamed = []
+    for c in w.findChildren(W.QWidget):
+        if not isinstance(c, controls) or isinstance(c, W.QScrollBar) or c.focusPolicy() == QtCore.Qt.NoFocus:
+            continue
+        if isinstance(c.parent(), (W.QTabBar, W.QAbstractSpinBox)) or c.objectName() == "qt_tableview_cornerbutton":
+            continue
+        acc = QAccessible.queryAccessibleInterface(c)
+        if not acc.text(QAccessible.Name).strip():
+            unnamed.append(f"{type(c).__name__} {c.toolTip()[:30]}")
+    assert not unnamed, unnamed
+    assert w.in_plot.focusPolicy() == QtCore.Qt.NoFocus and w.eq_panel.plot.focusPolicy() == QtCore.Qt.NoFocus
+    assert w.minimumSizeHint().height() < 600       # pages scroll on small or scaled screens
+    w.close()
