@@ -31,6 +31,9 @@ UninstallDisplayIcon={app}\Tapis.exe
 CloseApplications=force
 ChangesEnvironment=yes
 SetupIconFile={#Root}\noise_filter\assets\icon.ico
+; brand images (made by tools/brand_assets.py), 100/150/200 % for high-DPI screens
+WizardImageFile={#Root}\packaging\windows\wizard-large-100.bmp,{#Root}\packaging\windows\wizard-large-150.bmp,{#Root}\packaging\windows\wizard-large-200.bmp
+WizardSmallImageFile={#Root}\packaging\windows\wizard-small-100.bmp,{#Root}\packaging\windows\wizard-small-150.bmp,{#Root}\packaging\windows\wizard-small-200.bmp
 LicenseFile={#Root}\LICENSE
 InfoBeforeFile={#Root}\packaging\windows\VB-CABLE-NOTICE.txt
 

@@ -24,3 +24,9 @@ Key facts that are easy to miss:
 - v0.11.2 (2026-11-23): voice check (`contribute.looks_like_speech`) is lenient on machine tones when
   the AI model's opinion is available (`strict=False`) and strict without it; Record noise offers the
   clean half when only one half has a voice. CI screening uses the same check with the model.
+- v0.12.0 (2026-11-29): new logo. Master artwork `docs/brand/source/tapis-logo-master.png`; run
+  `python tools/brand_assets.py` to regenerate all logo files (never edit them by hand):
+  `docs/brand/` (icon, wordmark, stacked logo; navy + white; transparent), `noise_filter/assets/`
+  (`icon.png`, `icon_small.png`, `icon.ico`, `wordmark.png`, `wordmark_white.png`), installer
+  `packaging/windows/wizard-*.bmp`, Worker `cloud/worker/src/review_logo.js`. The window header
+  shows the wordmark image (`ui/app.py: brand_wordmark`), not text.
